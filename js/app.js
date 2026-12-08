@@ -1,4 +1,4 @@
-// Spice Garden main script: menu rendering, filters, cart, reservation, UI effects.
+// Spice Garden main script: menu rendering, deals, filters, cart, reservation, UI effects.
 (function () {
   "use strict";
 
@@ -20,8 +20,19 @@
   };
   const save = (key, value) => localStorage.setItem(key, JSON.stringify(value));
 
+  // Cart lines look like { id, qty }. Deal ids start with "deal" and are looked up in DEALS.
   let cart = load(CART_KEY, []);
   const formatPrice = (n) => `${CURRENCY} ${n.toLocaleString("en-PK")}`;
+
+  // Returns a unified product (menu item or deal) so the cart can handle both.
+  function findProduct(id) {
+    if (String(id).startsWith("deal")) {
+      const deal = window.DEALS.find((d) => d.id === id);
+      if (!deal) return null;
+      return { id: deal.id, name: deal.name, price: deal.price, isDeal: true };
+    }
+    return window.MENU_ITEMS.find((i) => i.id === id) || null;
+  }
 
   // ---------- Toast ----------
   let toastTimer;
@@ -31,6 +42,51 @@
     el.classList.add("show");
     clearTimeout(toastTimer);
     toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+  }
+
+  function escapeHtml(str) {
+    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  // ---------- Deals rendering ----------
+  function renderDeals() {
+    const grid = $("#dealsGrid");
+    if (!window.DEALS || !window.DEALS.length) {
+      grid.innerHTML = "";
+      return;
+    }
+    grid.innerHTML = window.DEALS.map(
+      (deal, idx) => {
+        const names = deal.items
+          .map((id) => window.MENU_ITEMS.find((i) => i.id === id))
+          .filter(Boolean)
+          .map((i) => i.name);
+        const saving = deal.oldPrice - deal.price;
+        return `
+        <article class="deal-card" data-aos="fade-up" data-aos-delay="${(idx % 3) * 90}">
+          <div class="deal-img ${deal.color}"><i class="fa-solid ${deal.icon}"></i></div>
+          <span class="deal-badge">${escapeHtml(deal.badge)}</span>
+          <div class="deal-body">
+            <span class="deal-tagline">${escapeHtml(deal.tagline)}</span>
+            <h4>${escapeHtml(deal.name)}</h4>
+            <p>${escapeHtml(deal.desc)}</p>
+            <ul class="deal-items">
+              ${names.slice(0, 4).map((n) => `<li><i class="fa-solid fa-check"></i> ${escapeHtml(n)}</li>`).join("")}
+            </ul>
+            <div class="deal-price-row">
+              <div>
+                <span class="old-price">${formatPrice(deal.oldPrice)}</span>
+                <span class="deal-price">${formatPrice(deal.price)}</span>
+              </div>
+              <span class="save-tag">Save ${formatPrice(saving)}</span>
+            </div>
+            <button class="btn btn-primary btn-block" data-add="${deal.id}">
+              <i class="fa-solid fa-plus"></i> Add deal to order
+            </button>
+          </div>
+        </article>`;
+      }
+    ).join("");
   }
 
   // ---------- Menu rendering ----------
@@ -61,19 +117,15 @@
       .join("");
   }
 
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-  }
-
   // ---------- Cart ----------
   function addToCart(id) {
-    const item = window.MENU_ITEMS.find((i) => i.id === id);
-    if (!item) return;
+    const product = findProduct(id);
+    if (!product) return;
     const line = cart.find((l) => l.id === id);
     if (line) line.qty += 1;
     else cart.push({ id, qty: 1 });
     persistCart();
-    toast(`${item.name} added to your order`);
+    toast(`${product.name} added to your order`);
     const btn = $(`[data-add="${id}"]`);
     if (btn) {
       btn.classList.add("added");
@@ -93,10 +145,10 @@
     let count = 0;
     let total = 0;
     cart.forEach((l) => {
-      const item = window.MENU_ITEMS.find((i) => i.id === l.id);
-      if (!item) return;
+      const product = findProduct(l.id);
+      if (!product) return;
       count += l.qty;
-      total += item.price * l.qty;
+      total += product.price * l.qty;
     });
     return { count, total };
   }
@@ -119,18 +171,18 @@
 
     list.innerHTML = cart
       .map((l) => {
-        const item = window.MENU_ITEMS.find((i) => i.id === l.id);
-        if (!item) return "";
+        const product = findProduct(l.id);
+        if (!product) return "";
         return `
           <div class="cart-item">
             <div>
-              <h5>${escapeHtml(item.name)}</h5>
-              <div class="price">${formatPrice(item.price)}</div>
+              <h5>${escapeHtml(product.name)}${product.isDeal ? ' <span class="cart-deal-tag">Deal</span>' : ""}</h5>
+              <div class="price">${formatPrice(product.price)}</div>
             </div>
             <div class="qty">
-              <button data-dec="${item.id}" aria-label="Decrease">&minus;</button>
+              <button data-dec="${l.id}" aria-label="Decrease">&minus;</button>
               <span>${l.qty}</span>
-              <button data-inc="${item.id}" aria-label="Increase">+</button>
+              <button data-inc="${l.id}" aria-label="Increase">+</button>
             </div>
           </div>`;
       })
@@ -190,6 +242,7 @@
 
     $("#year").textContent = new Date().getFullYear();
 
+    renderDeals();
     renderMenu();
     renderCart();
     setupReservation();
@@ -214,8 +267,8 @@
       if (window.AOS) setTimeout(() => AOS.refreshHard(), 50);
     });
 
-    // Add to cart (event delegation)
-    $("#menuGrid").addEventListener("click", (e) => {
+    // Add to cart for both menu items and deals (event delegation)
+    document.body.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-add]");
       if (btn) addToCart(btn.dataset.add);
     });

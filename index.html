@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Spice Garden | Authentic Flavours</title>
-  <meta name="description" content="Spice Garden - authentic flavours, handcrafted menu and easy table reservations." />
+  <meta name="description" content="Spice Garden - authentic flavours, handcrafted menu, daily deals and easy table reservations." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
@@ -24,6 +24,7 @@
       <nav class="nav-links" id="navLinks">
         <a href="#home">Home</a>
         <a href="#about">Our Story</a>
+        <a href="#deals">Deals</a>
         <a href="#menu">Menu</a>
         <a href="#reserve">Reserve</a>
         <a href="#contact">Contact</a>
@@ -46,8 +47,8 @@
       <h1>Where every spice<br />tells a <span class="accent">story</span></h1>
       <p>Recipes passed down through three generations, sourced from local farms and blended in our own kitchen.</p>
       <div class="hero-actions">
-        <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
-        <a href="#reserve" class="btn btn-ghost"><i class="fa-regular fa-calendar"></i> Book a Table</a>
+        <a href="#deals" class="btn btn-primary"><i class="fa-solid fa-tags"></i> See Today's Deals</a>
+        <a href="#menu" class="btn btn-ghost"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
       </div>
     </div>
     <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
@@ -81,20 +82,36 @@
     </div>
   </section>
 
+  <!-- Deals -->
+  <section class="deals section" id="deals">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow dark">Special Offers</span>
+        <h2>Today's Deals</h2>
+        <p>Combo meals made for sharing, dining solo or a quick lunch. Add a deal straight to your order.</p>
+      </div>
+      <div class="deals-grid" id="dealsGrid"></div>
+    </div>
+  </section>
+
   <!-- Menu -->
   <section class="menu section" id="menu">
     <div class="container">
       <div class="section-head" data-aos="fade-up">
         <span class="eyebrow dark">Signature Menu</span>
         <h2>Our Favourites</h2>
-        <p>Tap the bag icon to add dishes to your order.</p>
+        <p>Tap the add button to put dishes in your order.</p>
       </div>
 
       <div class="filters" id="filters" data-aos="fade-up">
         <button class="filter-btn active" data-filter="all">All</button>
         <button class="filter-btn" data-filter="starters">Starters</button>
         <button class="filter-btn" data-filter="mains">Mains</button>
+        <button class="filter-btn" data-filter="biryani">Biryani</button>
+        <button class="filter-btn" data-filter="bbq">BBQ</button>
         <button class="filter-btn" data-filter="breads">Breads</button>
+        <button class="filter-btn" data-filter="rice">Rice</button>
+        <button class="filter-btn" data-filter="drinks">Drinks</button>
         <button class="filter-btn" data-filter="desserts">Desserts</button>
       </div>
 
@@ -218,4 +235,3 @@
   <script src="js/app.js"></script>
 </body>
 </html>
-```
