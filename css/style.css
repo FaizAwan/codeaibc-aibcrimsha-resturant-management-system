@@ -239,6 +239,11 @@ button, input, select { font: inherit; }
 .dish-tags { display: flex; gap: 8px; margin: 12px 0 16px; flex-wrap: wrap; }
 .tag { font-size: 0.72rem; padding: 4px 10px; border-radius: 999px; background: var(--cream); color: var(--herb); font-weight: 600; }
 .tag.spicy { background: #fbe2dc; color: var(--chili); }
+.tag.sweet {
+  background: linear-gradient(135deg, #fde8c4, #fbd0e0); color: #9a3b5c;
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.tag.sweet i { font-size: 0.62rem; color: #d2557e; }
 .dish .btn { width: 100%; }
 
 /* ---------- Reservation ---------- */

@@ -47,6 +47,14 @@
       </div>`;
   }
 
+  // Sweetness tag: shows 1 to 3 small sugar icons on dessert and mithai items.
+  function sweetHtml(item) {
+    if (!item.sweetness) return "";
+    const level = ["", "Lightly sweet", "Sweet", "Very sweet"][item.sweetness];
+    const icons = Array.from({ length: item.sweetness }, () => '<i class="fa-solid fa-candy-cane"></i>').join("");
+    return `<span class="tag sweet" title="${level}">${icons} ${level}</span>`;
+  }
+
   // ---------- Toast ----------
   let toastTimer;
   function toast(msg) {
@@ -120,6 +128,7 @@
             <div class="dish-tags">
               ${item.veg ? '<span class="tag">Vegetarian</span>' : '<span class="tag">Non-veg</span>'}
               ${item.spicy ? '<span class="tag spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>' : ""}
+              ${sweetHtml(item)}
             </div>
             <button class="btn btn-primary btn-small" data-add="${item.id}">
               <i class="fa-solid fa-plus"></i> Add to order

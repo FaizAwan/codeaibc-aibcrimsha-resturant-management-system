@@ -2,6 +2,7 @@
 // Prices are in Pakistani Rupees (Rs).
 // "image" is a photo URL shown at the top of each card. If it fails to load,
 // the coloured icon placeholder is shown instead.
+// "sweetness" (1 to 3) is optional and shows a sweet tag on dessert and mithai items.
 window.MENU_ITEMS = [
   // ---------- Starters ----------
   {
@@ -520,6 +521,7 @@ window.MENU_ITEMS = [
     veg: true,
     color: "gold",
     icon: "fa-mug-hot",
+    sweetness: 2,
     image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -532,6 +534,7 @@ window.MENU_ITEMS = [
     veg: true,
     color: "plum",
     icon: "fa-cake-candles",
+    sweetness: 3,
     image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -544,6 +547,7 @@ window.MENU_ITEMS = [
     veg: true,
     color: "",
     icon: "fa-glass-water",
+    sweetness: 2,
     image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -556,6 +560,7 @@ window.MENU_ITEMS = [
     veg: true,
     color: "gold",
     icon: "fa-bowl-food",
+    sweetness: 3,
     image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -568,6 +573,7 @@ window.MENU_ITEMS = [
     veg: true,
     color: "herb",
     icon: "fa-ice-cream",
+    sweetness: 3,
     image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
   },
   {
@@ -580,6 +586,165 @@ window.MENU_ITEMS = [
     veg: true,
     color: "plum",
     icon: "fa-cake-candles",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d7",
+    name: "Rabri Falooda",
+    category: "desserts",
+    price: 520,
+    desc: "Thickened sweet milk with rabri, falooda noodles, basil seeds and rose syrup.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-mug-saucer",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d8",
+    name: "Shahi Tukda",
+    category: "desserts",
+    price: 480,
+    desc: "Crisp bread soaked in saffron milk, topped with rabri and slivered almonds.",
+    spicy: false,
+    veg: true,
+    color: "plum",
+    icon: "fa-bread-slice",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d9",
+    name: "Mango Kulfi Stick",
+    category: "desserts",
+    price: 360,
+    desc: "Creamy mango kulfi frozen on a stick, made with Sindhi mango and cardamom.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-ice-cream",
+    sweetness: 2,
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d10",
+    name: "Chocolate Lava Cake",
+    category: "desserts",
+    price: 610,
+    desc: "Warm chocolate cake with a molten centre, served with vanilla ice cream.",
+    spicy: false,
+    veg: true,
+    color: "plum",
+    icon: "fa-cake-candles",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d11",
+    name: "Baklava Platter",
+    category: "desserts",
+    price: 540,
+    desc: "Layers of flaky filo, honey syrup and crushed pistachios, cut into golden diamonds.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-layer-group",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1519676867240-f03562e64548?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "d12",
+    name: "Ras Malai",
+    category: "desserts",
+    price: 460,
+    desc: "Soft cottage cheese discs soaked in chilled saffron milk, topped with pistachios.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-circle",
+    sweetness: 2,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+  },
+
+  // ---------- Mithai (sweets) ----------
+  {
+    id: "sw1",
+    name: "Jalebi with Rabri",
+    category: "sweets",
+    price: 380,
+    desc: "Crisp saffron jalebis dipped in thick sweet rabri, a classic street favourite.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-circle-nodes",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "sw2",
+    name: "Motichoor Ladoo",
+    category: "sweets",
+    price: 320,
+    desc: "Tiny pearl-like besan boondi bound into soft ladoos with cardamom and pistachio.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-circle",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1666190092689-e3e8a1e3f2c5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "sw3",
+    name: "Gulab Jamun Duo",
+    category: "sweets",
+    price: 300,
+    desc: "Two soft milk-solid dumplings soaked in warm cardamom and rose syrup.",
+    spicy: false,
+    veg: true,
+    color: "plum",
+    icon: "fa-circle",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1666190092689-e3e8a1e3f2c5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "sw4",
+    name: "Barfi Assortment",
+    category: "sweets",
+    price: 420,
+    desc: "Pistachio, coconut and kaju barfi, handmade each morning and served chilled.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-cubes",
+    sweetness: 3,
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "sw5",
+    name: "Chum Chum Platter",
+    category: "sweets",
+    price: 350,
+    desc: "Soft paneer sponges coated in pistachio and thickened milk, lightly sweet and delicate.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-circle",
+    sweetness: 2,
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "sw6",
+    name: "Kaju Katli Box",
+    category: "sweets",
+    price: 560,
+    desc: "Diamond-cut cashew fudge with a thin silver leaf, perfect for gifting.",
+    spicy: false,
+    veg: true,
+    color: "plum",
+    icon: "fa-gem",
+    sweetness: 3,
     image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
   }
 ];
@@ -664,5 +829,18 @@ window.DEALS = [
     color: "plum",
     icon: "fa-cake-candles",
     image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "deal7",
+    name: "Mithai Box",
+    tagline: "Sweets for sharing",
+    desc: "Motichoor Ladoo, Barfi Assortment, Gulab Jamun Duo and Kashmiri Chai.",
+    items: ["sw2", "sw4", "sw3", "dr3"],
+    oldPrice: 1480,
+    price: 1190,
+    badge: "Sweet Tooth",
+    color: "gold",
+    icon: "fa-gift",
+    image: "https://images.unsplash.com/photo-1666190092689-e3e8a1e3f2c5?auto=format&fit=crop&w=800&q=80"
   }
 ];
