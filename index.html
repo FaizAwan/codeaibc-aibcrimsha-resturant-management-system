@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spice Garden | Authentic Flavours</title>
+  <meta name="description" content="Spice Garden - authentic flavours, handcrafted menu and easy table reservations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <span class="brand-icon"><i class="fa-solid fa-leaf"></i></span>
+        <span>Spice<em>Garden</em></span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#about">Our Story</a>
+        <a href="#menu">Menu</a>
+        <a href="#reserve">Reserve</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <button class="cart-btn" id="cartToggle" aria-label="Open cart">
+        <i class="fa-solid fa-bag-shopping"></i>
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="container hero-content" data-aos="fade-up">
+      <span class="eyebrow">Est. 2012 &middot; Slow-cooked with love</span>
+      <h1>Where every spice<br />tells a <span class="accent">story</span></h1>
+      <p>Recipes passed down through three generations, sourced from local farms and blended in our own kitchen.</p>
+      <div class="hero-actions">
+        <a href="#menu" class="btn btn-primary"><i class="fa-solid fa-utensils"></i> Explore Menu</a>
+        <a href="#reserve" class="btn btn-ghost"><i class="fa-regular fa-calendar"></i> Book a Table</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-hint" aria-label="Scroll down"><i class="fa-solid fa-chevron-down"></i></a>
+  </section>
+
+  <!-- About -->
+  <section class="about section" id="about">
+    <div class="container about-grid">
+      <div class="about-media" data-aos="fade-right">
+        <div class="about-card">
+          <i class="fa-solid fa-mortar-pestle"></i>
+          <h3>Ground Fresh Daily</h3>
+          <p>Every masala is ground by hand each morning, so the aroma reaches your table at its peak.</p>
+        </div>
+        <div class="about-stat">
+          <strong>12+</strong>
+          <span>Years of tradition</span>
+        </div>
+      </div>
+      <div class="about-text" data-aos="fade-left">
+        <span class="eyebrow dark">Our Story</span>
+        <h2>A garden of flavours, rooted in family</h2>
+        <p>What began as a small family kitchen has grown into a place where friends gather over slow curries, smoky tandoor breads and desserts that feel like home.</p>
+        <p>We believe food should be honest: fresh ingredients, balanced spice, and a warm welcome at every table.</p>
+        <ul class="feature-list">
+          <li><i class="fa-solid fa-seedling"></i> Locally sourced produce</li>
+          <li><i class="fa-solid fa-fire-burner"></i> Clay-oven and tandoor specials</li>
+          <li><i class="fa-solid fa-leaf"></i> Vegetarian and vegan options</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu -->
+  <section class="menu section" id="menu">
+    <div class="container">
+      <div class="section-head" data-aos="fade-up">
+        <span class="eyebrow dark">Signature Menu</span>
+        <h2>Our Favourites</h2>
+        <p>Tap the bag icon to add dishes to your order.</p>
+      </div>
+
+      <div class="filters" id="filters" data-aos="fade-up">
+        <button class="filter-btn active" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="starters">Starters</button>
+        <button class="filter-btn" data-filter="mains">Mains</button>
+        <button class="filter-btn" data-filter="breads">Breads</button>
+        <button class="filter-btn" data-filter="desserts">Desserts</button>
+      </div>
+
+      <div class="menu-grid" id="menuGrid"></div>
+    </div>
+  </section>
+
+  <!-- Reservation -->
+  <section class="reserve section" id="reserve">
+    <div class="container reserve-grid">
+      <div class="reserve-info" data-aos="fade-right">
+        <span class="eyebrow">Reservations</span>
+        <h2>Reserve your table</h2>
+        <p>Planning a family dinner or a special evening? Let us prepare the perfect table for you.</p>
+        <ul class="hours">
+          <li><span>Mon - Thu</span><span>12:00 - 23:00</span></li>
+          <li><span>Fri - Sat</span><span>12:00 - 00:00</span></li>
+          <li><span>Sunday</span><span>11:00 - 23:00</span></li>
+        </ul>
+      </div>
+
+      <form class="reserve-form" id="reserveForm" data-aos="fade-left" novalidate>
+        <div class="form-row">
+          <div class="field">
+            <label for="rName">Full name</label>
+            <input id="rName" name="name" type="text" placeholder="Your name" required />
+          </div>
+          <div class="field">
+            <label for="rPhone">Phone</label>
+            <input id="rPhone" name="phone" type="tel" placeholder="+92 300 0000000" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="rDate">Date</label>
+            <input id="rDate" name="date" type="date" required />
+          </div>
+          <div class="field">
+            <label for="rTime">Time</label>
+            <select id="rTime" name="time" required>
+              <option value="">Select time</option>
+              <option>12:00</option><option>13:00</option><option>14:00</option>
+              <option>18:00</option><option>19:00</option><option>20:00</option><option>21:00</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="rGuests">Guests</label>
+            <select id="rGuests" name="guests" required>
+              <option value="">Select guests</option>
+              <option>1</option><option>2</option><option>3</option><option>4</option>
+              <option>5</option><option>6</option><option>7</option><option>8+</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="rOccasion">Occasion (optional)</label>
+            <select id="rOccasion" name="occasion">
+              <option value="">None</option>
+              <option>Birthday</option>
+              <option>Anniversary</option>
+              <option>Business dinner</option>
+              <option>Family gathering</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Confirm Reservation</button>
+        <p class="form-msg" id="reserveMsg" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Contact / Footer -->
+  <footer class="footer section" id="contact">
+    <div class="container footer-grid">
+      <div>
+        <a href="#home" class="brand"><span class="brand-icon"><i class="fa-solid fa-leaf"></i></span><span>Spice<em>Garden</em></span></a>
+        <p class="muted">Authentic flavours, served with warmth.</p>
+      </div>
+      <div>
+        <h4>Visit Us</h4>
+        <p class="muted">Main Boulevard, Gulberg III<br />Lahore, Pakistan</p>
+      </div>
+      <div>
+        <h4>Get in Touch</h4>
+        <p class="muted"><i class="fa-solid fa-phone"></i> +92 42 3570 1234<br /><i class="fa-solid fa-envelope"></i> hello@spicegarden.com</p>
+      </div>
+      <div>
+        <h4>Follow</h4>
+        <div class="socials">
+          <a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; <span id="year"></span> Spice Garden. Crafted with care.</p>
+    </div>
+  </footer>
+
+  <!-- Cart drawer -->
+  <div class="cart-overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-hidden="true">
+    <div class="cart-head">
+      <h3>Your Order</h3>
+      <button class="icon-btn" id="cartClose" aria-label="Close cart"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot">
+      <div class="cart-total"><span>Total</span><strong id="cartTotal">Rs 0</strong></div>
+      <button class="btn btn-primary btn-block" id="checkoutBtn">Place Order</button>
+      <button class="btn btn-ghost btn-block" id="clearCart">Clear</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.min.js"></script>
+  <script src="js/menu-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
+```
