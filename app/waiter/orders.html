@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>New Order - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>New table order</h1></div>
+      <div class="grid" style="grid-template-columns: 2fr 1fr; align-items:start">
+        <div class="card">
+          <div class="form-group"><label for="table">Table</label><select id="table"></select></div>
+          <div class="toolbar"><input id="menu-search" placeholder="Search menu"></div>
+          <div class="menu-grid" id="menu"></div>
+        </div>
+        <div class="card">
+          <h3>Current order</h3>
+          <div id="cart"></div>
+          <div class="totals" id="totals" style="margin-top:12px"></div>
+          <button class="btn" id="send" style="width:100%;margin-top:14px">Send to kitchen</button>
+        </div>
+      </div>
+      <h3 style="margin-top:28px">My recent orders</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Table</th><th>Total</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    // Cart lives in memory: { menu_item_id: { id, name, price, quantity } }
+    let menuItems = [], cart = {}, taxRate = 0, editingOrderId = null, timer;
+
+    (async () => {
+      if (!(await appShell('waiter', 'orders'))) return;
+      await loadMenu();
+      await loadTables();
+      loadOrders();
+      menu_search.addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(renderMenu, 200); });
+      send.addEventListener('click', submitOrder);
+      renderCart();
+    })();
+
+    async function loadMenu() {
+      const r = await api('crud.php', 'list', { params: { resource: 'menu' } });
+      menuItems = r.rows.filter(m => m.available == 1);
+      renderMenu();
+    }
+
+    function renderMenu() {
+      const q = menu_search.value.trim().toLowerCase();
+      const list = menuItems.filter(m => m.name.toLowerCase().includes(q) || m.category.toLowerCase().includes(q));
+      document.getElementById('menu').innerHTML = list.map(m => `
+        <button class="menu-tile" onclick="addToCart(${m.id})">
+          <strong>${esc(m.name)}</strong><br><span class="muted">${esc(m.category)}</span><br>${money(m.price)}
+        </button>`).join('') || '<p class="muted">No menu items match.</p>';
+    }
+
+    async function loadTables() {
+      const r = await api('crud.php', 'list', { params: { resource: 'tables' } });
+      table.innerHTML = r.rows.map(t => `<option value="${t.id}">${esc(t.table_name)} (${esc(t.status)}, ${t.seats} seats)</option>`).join('');
+    }
+
+    function addToCart(id) {
+      const m = menuItems.find(x => x.id == id);
+      if (!cart[id]) cart[id] = { id: m.id, name: m.name, price: Number(m.price), quantity: 0 };
+      cart[id].quantity++;
+      renderCart();
+    }
+
+    function changeQty(id, delta) {
+      if (!cart[id]) return;
+      cart[id].quantity += delta;
+      if (cart[id].quantity <= 0) delete cart[id];
+      renderCart();
+    }
+
+    // Live preview only. The server recalculates the real totals on save.
+    function renderCart() {
+      const lines = Object.values(cart);
+      const subtotal = lines.reduce((s, l) => s + l.price * l.quantity, 0);
+      document.getElementById('cart').innerHTML = lines.map(l => `
+        <div class="cart-line">
+          <span>${esc(l.name)}</span>
+          <span class="flex">
+            <button class="btn btn-sm btn-ghost" onclick="changeQty(${l.id}, -1)">-</button>
+            ${l.quantity}
+            <button class="btn btn-sm btn-ghost" onclick="changeQty(${l.id}, 1)">+</button>
+            ${money(l.price * l.quantity)}
+          </span>
+        </div>`).join('') || '<p class="muted">No items yet.</p>';
+      const tax = subtotal * 0.16;
+      document.getElementById('totals').innerHTML = `
+        <div><span>Subtotal</span><span>${money(subtotal)}</span></div>
+        <div><span>Tax (16%)</span><span>${money(tax)}</span></div>
+        <div class="grand"><span>Total</span><span>${money(subtotal + tax)}</span></div>`;
+    }
+
+    async function submitOrder() {
+      const items = Object.values(cart).map(l => ({ menu_item_id: l.id, quantity: l.quantity }));
+      if (!items.length) return toast('Add at least one item.', true);
+      send.disabled = true;
+      try {
+        await api('orders.php', 'create', { method: 'POST', body: {
+          order_type: 'dine_in', table_id: table.value, items } });
+        toast('Order sent to kitchen.');
+        cart = {}; renderCart(); loadOrders(); loadTables();
+      } catch (err) { handleApiError(err); }
+      send.disabled = false;
+    }
+
+    async function loadOrders() {
+      try {
+        const r = await api('orders.php', 'list');
+        document.getElementById('rows').innerHTML = r.rows.map(o => `
+          <tr><td>${o.id}</td><td>${esc(o.table_name || '-')}</td><td>${money(o.total)}</td>
+          <td><span class="badge badge-${esc(o.status)}">${esc(o.status)}</span></td>
+          <td>${o.status === 'ready' ? `<button class="btn btn-sm" onclick="markServed(${o.id})">Mark served</button>` : ''}
+          ${['new'].includes(o.status) ? `<button class="btn btn-sm btn-ghost" onclick="cancelOrder(${o.id})">Cancel</button>` : ''}</td></tr>`).join('')
+          || '<tr><td colspan="5" class="muted">No orders yet.</td></tr>';
+      } catch (err) { handleApiError(err); }
+    }
+
+    async function markServed(id) {
+      try {
+        await api('orders.php', 'status', { method: 'POST', body: { id, status: 'served' } });
+        toast('Marked as served.'); loadOrders();
+      } catch (err) { handleApiError(err); }
+    }
+
+    async function cancelOrder(id) {
+      if (!confirm('Cancel this order?')) return;
+      try {
+        await api('orders.php', 'status', { method: 'POST', body: { id, status: 'cancelled' } });
+        toast('Order cancelled.'); loadOrders();
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

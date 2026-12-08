@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Menu - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>Menu</h1></div>
+      <div class="toolbar"><input id="search" placeholder="Search menu"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Price</th><th>Available</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    let timer;
+    (async () => {
+      if (!(await appShell('waiter', 'menu'))) return;
+      load();
+      document.getElementById('search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+    })();
+
+    async function load() {
+      const q = document.getElementById('search').value.trim();
+      try {
+        const r = await api('crud.php', 'list', { params: { resource: 'menu', q } });
+        document.getElementById('rows').innerHTML = r.rows.map(m => `
+          <tr><td>${esc(m.name)}</td><td>${esc(m.category)}</td><td>${money(m.price)}</td>
+          <td>${m.available ? 'Yes' : 'No'}</td></tr>`).join('') || '<tr><td colspan="4" class="muted">No items.</td></tr>';
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

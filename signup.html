@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign up - CloudRMS</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <nav class="nav" id="site-nav"></nav>
+  <div class="container">
+    <form class="card form-card" id="signup-form">
+      <h2>Create your restaurant account</h2>
+      <p class="muted">Monthly plan: PKR 6,000. Activate after payment.</p>
+      <div class="form-group"><label for="business_name">Restaurant name</label><input id="business_name" required></div>
+      <div class="form-group"><label for="owner_name">Your name</label><input id="owner_name" required></div>
+      <div class="form-group"><label for="email">Email</label><input id="email" type="email" required></div>
+      <div class="form-group"><label for="phone">Phone</label><input id="phone"></div>
+      <div class="form-group"><label for="password">Password (min 8 characters)</label><input id="password" type="password" minlength="8" required></div>
+      <button class="btn" type="submit" style="width:100%">Create account</button>
+      <p class="muted center" style="margin-top:14px">Already registered? <a href="login.html">Login</a></p>
+    </form>
+  </div>
+  <script src="js/api.js"></script>
+  <script>
+    renderPublicNav('');
+    document.getElementById('signup-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = e.target.querySelector('button');
+      btn.disabled = true;
+      try {
+        const r = await api('auth.php', 'signup', { method: 'POST', body: {
+          business_name: business_name.value, owner_name: owner_name.value,
+          email: email.value, phone: phone.value, password: password.value } });
+        toast(r.message);
+        setTimeout(() => location.href = 'login.html', 1200);
+      } catch (err) { toast(err.message, true); btn.disabled = false; }
+    });
+  </script>
+</body>
+</html>

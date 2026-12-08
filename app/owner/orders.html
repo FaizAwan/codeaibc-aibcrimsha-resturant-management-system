@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Orders - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>Orders</h1></div>
+      <div class="toolbar">
+        <input id="search" placeholder="Search table, customer, phone or order #">
+        <select id="status-filter" style="max-width:200px">
+          <option value="">All statuses</option>
+          <option>new</option><option>preparing</option><option>ready</option>
+          <option>served</option><option>billed</option><option>paid</option><option>cancelled</option>
+        </select>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Type</th><th>Table / Customer</th><th>Items</th><th>Total</th><th>Status</th><th>Time</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    let timer;
+    (async () => {
+      if (!(await appShell('owner', 'orders'))) return;
+      load();
+      document.getElementById('search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(load, 300); });
+      document.getElementById('status-filter').addEventListener('change', load);
+    })();
+
+    async function load() {
+      const q = document.getElementById('search').value.trim();
+      const status = document.getElementById('status-filter').value;
+      try {
+        const r = await api('orders.php', 'list', { params: { q, status } });
+        document.getElementById('rows').innerHTML = r.rows.map(o => `
+          <tr>
+            <td>${o.id}</td>
+            <td>${esc(o.order_type.replace('_', ' '))}</td>
+            <td>${esc(o.table_name || o.customer_name || '-')}</td>
+            <td>${o.items.map(i => `${esc(i.quantity)} x ${esc(i.item_name)}`).join('<br>')}</td>
+            <td>${money(o.total)}</td>
+            <td><span class="badge badge-${esc(o.status)}">${esc(o.status)}</span></td>
+            <td>${esc(o.created_at)}</td>
+          </tr>`).join('') || '<tr><td colspan="7" class="muted">No orders found.</td></tr>';
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

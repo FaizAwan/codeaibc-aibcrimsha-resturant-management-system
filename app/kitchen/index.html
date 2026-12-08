@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kitchen - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>Kitchen tickets</h1><span class="muted">Refreshes every 5 seconds</span></div>
+      <div class="kanban">
+        <div><h3>New</h3><div id="col-new"></div></div>
+        <div><h3>Preparing</h3><div id="col-preparing"></div></div>
+        <div><h3>Ready</h3><div id="col-ready"></div></div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    (async () => {
+      if (!(await appShell('kitchen', 'kitchen'))) return;
+      await load();
+      // Auto refresh so every new order reaches the kitchen screen.
+      setInterval(load, 5000);
+    })();
+
+    async function load() {
+      try {
+        const r = await api('orders.php', 'list');
+        const groups = { new: [], preparing: [], ready: [] };
+        r.rows.forEach(o => { if (groups[o.status]) groups[o.status].push(o); });
+        for (const key of Object.keys(groups)) {
+          document.getElementById('col-' + key).innerHTML = groups[key].map(ticket).join('')
+            || '<p class="muted">Nothing here.</p>';
+        }
+      } catch (err) { handleApiError(err); }
+    }
+
+    function ticket(o) {
+      const next = { new: 'preparing', preparing: 'ready' }[o.status];
+      const label = { new: 'Start cooking', preparing: 'Mark ready' }[o.status];
+      const where = o.table_name ? 'Table ' + o.table_name : (o.order_type === 'delivery' ? 'Delivery' : 'Order');
+      return `
+        <div class="ticket">
+          <strong>#${o.id} - ${esc(where)}</strong>
+          <ul>${o.items.map(i => `<li>${esc(i.quantity)} x ${esc(i.item_name)}</li>`).join('')}</ul>
+          <small class="muted">${esc(o.created_at)}</small>
+          ${next ? `<div style="margin-top:8px"><button class="btn btn-sm" onclick="advance(${o.id}, '${next}')">${label}</button></div>` : ''}
+        </div>`;
+    }
+
+    async function advance(id, status) {
+      try {
+        await api('orders.php', 'status', { method: 'POST', body: { id, status } });
+        toast('Ticket updated.'); load();
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

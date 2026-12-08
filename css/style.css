@@ -230,6 +230,29 @@ button, input, select { font: inherit; }
 }
 .filter-btn:hover { border-color: var(--chili); color: var(--chili); }
 .filter-btn.active { background: var(--fire); color: #fff; border-color: transparent; box-shadow: 0 8px 18px rgba(199,38,26,0.3); }
+.filter-btn.filter-asian { border-style: dashed; border-color: var(--herb); color: var(--herb); }
+.filter-btn.filter-asian:hover { border-color: var(--herb); background: var(--herb); color: #fff; }
+.filter-btn.filter-asian.active { background: var(--herb); color: #fff; border-style: solid; border-color: transparent; box-shadow: 0 8px 18px rgba(47,93,70,0.3); }
+
+/* Japanese and Chinese banner shown above the menu grid when an Asian filter is active */
+.asian-banner {
+  position: relative; max-width: 720px; margin: 0 auto 40px; padding: 28px 32px; text-align: center;
+  background: linear-gradient(135deg, #1d3b2c, #2f5d46); color: #fff;
+  border-radius: 24px; box-shadow: var(--shadow); overflow: hidden;
+  border-top: 4px solid transparent; border-image: var(--fire) 1;
+}
+.asian-banner[hidden] { display: none; }
+.asian-banner::before {
+  content: "\5B57"; position: absolute; right: 18px; top: -16px; font-size: 7rem;
+  font-family: "Playfair Display", serif; color: rgba(255,255,255,0.07); pointer-events: none;
+}
+.asian-banner h3 { font-size: 1.9rem; margin: 8px 0; }
+.asian-banner p { opacity: 0.9; font-size: 0.95rem; }
+.asian-tag {
+  display: inline-block; font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+  color: var(--saffron); font-weight: 600;
+}
+.tag.asian { background: #e3f1ea; color: var(--herb); font-weight: 600; }
 
 .menu-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 26px; }
 .dish {

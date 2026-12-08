@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Owner Dashboard - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>Dashboard</h1><span class="muted" id="today"></span></div>
+      <div class="grid grid-4" id="stats"></div>
+      <div class="grid grid-2" style="margin-top:20px">
+        <div class="card"><h3>Top selling items today</h3><div id="top"></div></div>
+        <div class="card"><h3>Quick links</h3>
+          <p><a href="menu.html">Manage menu</a></p>
+          <p><a href="tables.html">Manage tables</a></p>
+          <p><a href="report.html">Print report</a></p>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    (async () => {
+      const me = await appShell('owner', 'dashboard');
+      if (!me) return;
+      document.getElementById('today').textContent = new Date().toDateString();
+      await loadDashboard();
+    })();
+
+    async function loadDashboard() {
+      try {
+        const r = await api('orders.php', 'dashboard');
+        const t = r.totals;
+        document.getElementById('stats').innerHTML = [
+          ['Orders today', t.orders_today],
+          ['Revenue (paid)', money(t.revenue)],
+          ['Tax collected', money(t.tax_collected)],
+          ['Open orders', t.open_orders],
+        ].map(([l, v]) => `<div class="card"><div class="stat">${esc(v)}</div><div class="stat-label">${l}</div></div>`).join('');
+        document.getElementById('top').innerHTML = r.top_items.length
+          ? `<table><tr><th>Item</th><th>Qty</th><th>Sales</th></tr>
+              ${r.top_items.map(i => `<tr><td>${esc(i.item_name)}</td><td>${esc(i.qty)}</td><td>${money(i.sales)}</td></tr>`).join('')}
+             </table>`
+          : '<p class="muted">No paid orders yet today.</p>';
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

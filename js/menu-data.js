@@ -3,6 +3,8 @@
 // "image" is a photo URL shown at the top of each card. If it fails to load,
 // the coloured icon placeholder is shown instead.
 // "sweetness" (1 to 3) is optional and shows a sweet tag on dessert and mithai items.
+// "cuisine" ("japanese" or "chinese") is optional and marks Asian dishes for the
+// Japanese / Chinese filters and the cuisine tag on each card.
 window.MENU_ITEMS = [
   // ---------- Starters ----------
   {
@@ -746,6 +748,285 @@ window.MENU_ITEMS = [
     icon: "fa-gem",
     sweetness: 3,
     image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
+  },
+
+  // ---------- Japanese ----------
+  {
+    id: "jp1",
+    name: "Salmon Nigiri Set",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1290,
+    desc: "Six hand-pressed nigiri with fresh salmon, wasabi and pickled ginger.",
+    spicy: false,
+    veg: false,
+    color: "plum",
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp2",
+    name: "Dragon Roll",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1150,
+    desc: "Prawn tempura and cucumber inside, topped with avocado and eel sauce.",
+    spicy: false,
+    veg: false,
+    color: "herb",
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1617196034796-73dfa7b1fd56?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp3",
+    name: "Spicy Tuna Roll",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1050,
+    desc: "Tuna mixed with chilli mayo, cucumber and sesame, wrapped in seaweed and rice.",
+    spicy: true,
+    veg: false,
+    color: "plum",
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1553621042-f6e147245754?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp4",
+    name: "Veggie Tempura Platter",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 890,
+    desc: "Light and crisp tempura of sweet potato, broccoli, pumpkin and asparagus with tentsuyu dip.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-leaf",
+    image: "https://images.unsplash.com/photo-1582450871972-ab5ca641643d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp5",
+    name: "Chicken Teriyaki Bowl",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1020,
+    desc: "Grilled chicken glazed in sweet soy teriyaki, served on steamed rice with sesame and greens.",
+    spicy: false,
+    veg: false,
+    color: "gold",
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1569718212165-3a8278d5f624?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp6",
+    name: "Tonkotsu Ramen",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1240,
+    desc: "Rich pork bone broth simmered for hours, with chashu pork, ajitama egg and nori.",
+    spicy: false,
+    veg: false,
+    color: "plum",
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp7",
+    name: "Vegetable Miso Ramen",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 980,
+    desc: "Light miso broth with tofu, corn, mushrooms, bean sprouts and spring onions.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1623341214825-9f4f963727da?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp8",
+    name: "Chicken Katsu Curry",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 1180,
+    desc: "Crumbed chicken cutlet served with mild Japanese curry sauce and steamed rice.",
+    spicy: false,
+    veg: false,
+    color: "gold",
+    icon: "fa-drumstick-bite",
+    image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp9",
+    name: "Edamame with Sea Salt",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 380,
+    desc: "Steamed young soybeans in their pods, sprinkled with flaky sea salt.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-seedling",
+    image: "https://images.unsplash.com/photo-1564834744159-ff0ea5d7b63a?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp10",
+    name: "Gyoza Dumplings",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 640,
+    desc: "Pan-fried pork and cabbage dumplings with a crisp base and ponzu dipping sauce.",
+    spicy: false,
+    veg: false,
+    color: "gold",
+    icon: "fa-circle",
+    image: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "jp11",
+    name: "Mochi Ice Cream",
+    category: "japanese",
+    cuisine: "japanese",
+    price: 450,
+    desc: "Soft rice-cake pockets filled with green tea ice cream, dusted with matcha.",
+    spicy: false,
+    veg: true,
+    color: "herb",
+    icon: "fa-ice-cream",
+    sweetness: 2,
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
+  },
+
+  // ---------- Chinese ----------
+  {
+    id: "cn1",
+    name: "Chicken Hakka Noodles",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 780,
+    desc: "Wok-tossed noodles with chicken, cabbage, capsicum and soy-garlic sauce.",
+    spicy: false,
+    veg: false,
+    color: "gold",
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn2",
+    name: "Veg Schezwan Fried Rice",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 690,
+    desc: "Fried rice tossed in fiery schezwan sauce with mixed vegetables and spring onions.",
+    spicy: true,
+    veg: true,
+    color: "plum",
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn3",
+    name: "Chicken Manchurian",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 860,
+    desc: "Crispy chicken balls tossed in a tangy garlic, ginger and soy manchurian sauce.",
+    spicy: true,
+    veg: false,
+    color: "plum",
+    icon: "fa-drumstick-bite",
+    image: "https://images.unsplash.com/photo-1567620905732-2d1ec7ab7445?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn4",
+    name: "Kung Pao Chicken",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 920,
+    desc: "Stir-fried chicken with dried chillies, roasted peanuts and Sichuan peppercorn.",
+    spicy: true,
+    veg: false,
+    color: "plum",
+    icon: "fa-fire",
+    image: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn5",
+    name: "Steamed Chicken Dim Sum",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 650,
+    desc: "Six delicate steamed dumplings filled with juicy chicken, ginger and spring onion.",
+    spicy: false,
+    veg: false,
+    color: "herb",
+    icon: "fa-circle",
+    image: "https://images.unsplash.com/photo-1496116218417-1a781b1c416c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn6",
+    name: "Veg Spring Rolls",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 430,
+    desc: "Crisp golden rolls filled with shredded vegetables, served with sweet chilli sauce.",
+    spicy: false,
+    veg: true,
+    color: "gold",
+    icon: "fa-cookie-bite",
+    image: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn7",
+    name: "Sweet and Sour Prawns",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 1240,
+    desc: "Crisp battered prawns with pineapple, capsicum and a glossy sweet and sour glaze.",
+    spicy: false,
+    veg: false,
+    color: "gold",
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn8",
+    name: "Hot and Sour Soup",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 450,
+    desc: "Classic tangy and spicy soup with mushrooms, tofu, egg ribbons and black vinegar.",
+    spicy: true,
+    veg: true,
+    color: "plum",
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn9",
+    name: "Szechuan Beef",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 1310,
+    desc: "Tender beef strips stir-fried with chillies, garlic and crunchy vegetables.",
+    spicy: true,
+    veg: false,
+    color: "plum",
+    icon: "fa-fire-burner",
+    image: "https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "cn10",
+    name: "Honey Chilli Potato",
+    category: "chinese",
+    cuisine: "chinese",
+    price: 560,
+    desc: "Crispy potato wedges glazed in honey, chilli and sesame, a sweet and spicy favourite.",
+    spicy: true,
+    veg: true,
+    color: "gold",
+    icon: "fa-seedling",
+    sweetness: 2,
+    image: "https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
@@ -842,5 +1123,44 @@ window.DEALS = [
     color: "gold",
     icon: "fa-gift",
     image: "https://images.unsplash.com/photo-1666190092689-e3e8a1e3f2c5?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "deal8",
+    name: "Japanese Sushi Night",
+    tagline: "Japanese favourites",
+    desc: "Salmon Nigiri Set, Dragon Roll, Edamame and a Mochi Ice Cream.",
+    items: ["jp1", "jp2", "jp9", "jp11"],
+    oldPrice: 2270,
+    price: 1890,
+    badge: "Japanese Pick",
+    color: "herb",
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1579871494447-9811cf80d66c?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "deal9",
+    name: "Ramen and Dim Sum Combo",
+    tagline: "Hot bowls and dumplings",
+    desc: "Tonkotsu Ramen, Steamed Chicken Dim Sum and a Fresh Lime Soda.",
+    items: ["jp6", "cn5", "dr4"],
+    oldPrice: 2170,
+    price: 1790,
+    badge: "Asian Favourite",
+    color: "gold",
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1557872943-16a5ac26437e?auto=format&fit=crop&w=800&q=80"
+  },
+  {
+    id: "deal10",
+    name: "Chinese Feast for Two",
+    tagline: "Wok classics for two",
+    desc: "Kung Pao Chicken, Veg Schezwan Fried Rice, Veg Spring Rolls and Hot and Sour Soup.",
+    items: ["cn4", "cn2", "cn6", "cn8"],
+    oldPrice: 2510,
+    price: 1990,
+    badge: "Chinese Special",
+    color: "plum",
+    icon: "fa-fire",
+    image: "https://images.unsplash.com/photo-1525755662778-989d0524087e?auto=format&fit=crop&w=800&q=80"
   }
 ];

@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Report - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title no-print"><h1>Sales report</h1></div>
+      <div class="toolbar no-print">
+        <label>From <input type="date" id="from"></label>
+        <label>To <input type="date" id="to"></label>
+        <button class="btn" id="run">Show report</button>
+        <button class="btn btn-ghost" onclick="window.print()">Print</button>
+      </div>
+      <div class="card" id="report">
+        <h2>Restaurant sales report</h2>
+        <p class="muted" id="range"></p>
+        <div class="table-wrap" style="box-shadow:none">
+          <table>
+            <thead><tr><th>#</th><th>Date / Time</th><th>Type</th><th>Table</th><th>Status</th><th>Subtotal</th><th>Tax</th><th>Total</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="totals" style="max-width:340px;margin-left:auto;margin-top:16px">
+          <div><span>Subtotal (paid)</span><span id="s-sub">-</span></div>
+          <div><span>Tax (paid)</span><span id="s-tax">-</span></div>
+          <div class="grand"><span>Total revenue</span><span id="s-total">-</span></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    (async () => {
+      if (!(await appShell('owner', 'report'))) return;
+      const today = new Date().toISOString().slice(0, 10);
+      from.value = today; to.value = today;
+      run.addEventListener('click', load);
+      load();
+    })();
+
+    async function load() {
+      try {
+        const r = await api('orders.php', 'report', { params: { from: from.value, to: to.value } });
+        range.textContent = `Period: ${from.value} to ${to.value}`;
+        rows.innerHTML = r.rows.map(o => `
+          <tr><td>${o.id}</td><td>${esc(o.created_at)}</td><td>${esc(o.order_type)}</td>
+          <td>${esc(o.table_name || '-')}</td><td>${esc(o.status)}</td>
+          <td>${money(o.subtotal)}</td><td>${money(o.tax_amount)}</td><td>${money(o.total)}</td></tr>`).join('')
+          || '<tr><td colspan="8" class="muted">No orders in this period.</td></tr>';
+        s_sub.textContent = money(r.summary.subtotal);
+        s_tax.textContent = money(r.summary.tax);
+        s_total.textContent = money(r.summary.total);
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

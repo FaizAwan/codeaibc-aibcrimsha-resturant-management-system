@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Delivery Orders - CloudRMS</title>
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar no-print" id="sidebar"></aside>
+    <main class="main">
+      <div class="page-title"><h1>Delivery order</h1></div>
+      <div class="grid" style="grid-template-columns: 2fr 1fr; align-items:start">
+        <div class="card">
+          <div class="toolbar"><input id="menu-search" placeholder="Search menu"></div>
+          <div class="menu-grid" id="menu"></div>
+        </div>
+        <form class="card" id="delivery-form">
+          <div class="form-group"><label>Customer name</label><input id="customer_name" required></div>
+          <div class="form-group"><label>Phone</label><input id="customer_phone" required></div>
+          <div class="form-group"><label>Address</label><textarea id="delivery_address" required></textarea></div>
+          <h3>Items</h3>
+          <div id="cart"></div>
+          <div class="totals" id="totals" style="margin-top:10px"></div>
+          <button class="btn" type="submit" style="width:100%;margin-top:12px">Send delivery order</button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script src="../../js/api.js"></script>
+  <script src="../shell.js"></script>
+  <script>
+    let menuItems = [], cart = {}, timer;
+    (async () => {
+      if (!(await appShell('waiter', 'delivery'))) return;
+      const r = await api('crud.php', 'list', { params: { resource: 'menu' } });
+      menuItems = r.rows.filter(m => m.available == 1);
+      renderMenu(); renderCart();
+      document.getElementById('menu-search').addEventListener('input', () => { clearTimeout(timer); timer = setTimeout(renderMenu, 200); });
+      document.getElementById('delivery-form').addEventListener('submit', submit);
+    })();
+
+    function renderMenu() {
+      const q = document.getElementById('menu-search').value.trim().toLowerCase();
+      document.getElementById('menu').innerHTML = menuItems
+        .filter(m => m.name.toLowerCase().includes(q))
+        .map(m => `<button type="button" class="menu-tile" onclick="addItem(${m.id})"><strong>${esc(m.name)}</strong><br>${money(m.price)}</button>`).join('');
+    }
+
+    function addItem(id) {
+      const m = menuItems.find(x => x.id == id);
+      if (!cart[id]) cart[id] = { id: m.id, name: m.name, price: Number(m.price), quantity: 0 };
+      cart[id].quantity++;
+      renderCart();
+    }
+
+    function changeQty(id, d) {
+      if (!cart[id]) return;
+      cart[id].quantity += d;
+      if (cart[id].quantity <= 0) delete cart[id];
+      renderCart();
+    }
+
+    function renderCart() {
+      const lines = Object.values(cart);
+      const sub = lines.reduce((s, l) => s + l.price * l.quantity, 0);
+      document.getElementById('cart').innerHTML = lines.map(l => `
+        <div class="cart-line"><span>${esc(l.name)}</span>
+        <span class="flex"><button type="button" class="btn btn-sm btn-ghost" onclick="changeQty(${l.id},-1)">-</button>
+        ${l.quantity}<button type="button" class="btn btn-sm btn-ghost" onclick="changeQty(${l.id},1)">+</button></span></div>`).join('')
+        || '<p class="muted">No items yet.</p>';
+      document.getElementById('totals').innerHTML = `
+        <div><span>Subtotal</span><span>${money(sub)}</span></div>
+        <div class="grand"><span>Estimated total (+16% tax)</span><span>${money(sub * 1.16)}</span></div>`;
+    }
+
+    async function submit(e) {
+      e.preventDefault();
+      const items = Object.values(cart).map(l => ({ menu_item_id: l.id, quantity: l.quantity }));
+      if (!items.length) return toast('Add at least one item.', true);
+      try {
+        await api('orders.php', 'create', { method: 'POST', body: {
+          order_type: 'delivery',
+          customer_name: customer_name.value,
+          customer_phone: customer_phone.value,
+          delivery_address: delivery_address.value,
+          items } });
+        toast('Delivery order sent to kitchen.');
+        e.target.reset(); cart = {}; renderCart();
+      } catch (err) { handleApiError(err); }
+    }
+  </script>
+</body>
+</html>

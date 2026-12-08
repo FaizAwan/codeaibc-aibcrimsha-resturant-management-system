@@ -6,6 +6,22 @@
   const RESERVE_KEY = "spiceGarden.reservations";
   const CURRENCY = "Rs";
 
+  // Asian cuisine banner text for each filter.
+  const ASIAN_INFO = {
+    japanese: {
+      title: "Japanese Kitchen",
+      desc: "Fresh sushi rolled to order, rich tonkotsu ramen, crisp tempura and teriyaki glazed over live flame."
+    },
+    chinese: {
+      title: "Chinese Wok",
+      desc: "Hand-folded dumplings, wok-tossed noodles and fiery Szechuan classics, cooked fast over high heat."
+    },
+    asian: {
+      title: "Japanese & Chinese",
+      desc: "Fresh sushi, sizzling teppanyaki, hand-folded dumplings and wok-tossed classics, cooked to order by our Asian chef."
+    }
+  };
+
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -53,6 +69,13 @@
     const level = ["", "Lightly sweet", "Sweet", "Very sweet"][item.sweetness];
     const icons = Array.from({ length: item.sweetness }, () => '<i class="fa-solid fa-candy-cane"></i>').join("");
     return `<span class="tag sweet" title="${level}">${icons} ${level}</span>`;
+  }
+
+  // Asian tag: shows a small cuisine label on Japanese and Chinese dishes.
+  function cuisineHtml(item) {
+    if (!item.cuisine) return "";
+    const label = item.cuisine === "japanese" ? "Japanese" : "Chinese";
+    return `<span class="tag asian">${label}</span>`;
   }
 
   // ---------- Toast ----------
@@ -111,9 +134,17 @@
   }
 
   // ---------- Menu rendering ----------
+  // "asian" shows both Japanese and Chinese items. Other filters match the category.
+  function matchesFilter(item, filter) {
+    if (filter === "all") return true;
+    if (filter === "asian") return item.cuisine === "japanese" || item.cuisine === "chinese";
+    if (filter === "japanese" || filter === "chinese") return item.cuisine === filter;
+    return item.category === filter;
+  }
+
   function renderMenu(filter = "all") {
     const grid = $("#menuGrid");
-    const items = window.MENU_ITEMS.filter((i) => filter === "all" || i.category === filter);
+    const items = window.MENU_ITEMS.filter((i) => matchesFilter(i, filter));
     grid.innerHTML = items
       .map(
         (item, idx) => `
@@ -129,6 +160,7 @@
               ${item.veg ? '<span class="tag">Vegetarian</span>' : '<span class="tag">Non-veg</span>'}
               ${item.spicy ? '<span class="tag spicy"><i class="fa-solid fa-pepper-hot"></i> Spicy</span>' : ""}
               ${sweetHtml(item)}
+              ${cuisineHtml(item)}
             </div>
             <button class="btn btn-primary btn-small" data-add="${item.id}">
               <i class="fa-solid fa-plus"></i> Add to order
@@ -137,6 +169,19 @@
         </article>`
       )
       .join("");
+  }
+
+  // Shows the Japanese / Chinese banner only for Asian filters.
+  function renderAsianBanner(filter) {
+    const banner = $("#asianBanner");
+    const info = ASIAN_INFO[filter];
+    if (!info) {
+      banner.hidden = true;
+      return;
+    }
+    $("#asianTitle").textContent = info.title;
+    $("#asianDesc").textContent = info.desc;
+    banner.hidden = false;
   }
 
   // ---------- Cart ----------
@@ -286,6 +331,7 @@
       if (!btn) return;
       $$(".filter-btn").forEach((b) => b.classList.toggle("active", b === btn));
       renderMenu(btn.dataset.filter);
+      renderAsianBanner(btn.dataset.filter);
       if (window.AOS) setTimeout(() => AOS.refreshHard(), 50);
     });
 
