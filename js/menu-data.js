@@ -1,5 +1,7 @@
-// Spice Garden menu data. Edit this file to change dishes, prices and deals.
+// Spice Garden menu data. Edit this file to change dishes, prices, photos and deals.
 // Prices are in Pakistani Rupees (Rs).
+// "image" is a photo URL shown at the top of each card. If it fails to load,
+// the coloured icon placeholder is shown instead.
 window.MENU_ITEMS = [
   // ---------- Starters ----------
   {
@@ -11,7 +13,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "",
-    icon: "fa-drumstick-bite"
+    icon: "fa-drumstick-bite",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s2",
@@ -22,7 +25,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-seedling"
+    icon: "fa-seedling",
+    image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s3",
@@ -33,7 +37,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-cheese"
+    icon: "fa-cheese",
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s4",
@@ -44,7 +49,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: false,
     color: "",
-    icon: "fa-drumstick-bite"
+    icon: "fa-drumstick-bite",
+    image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s5",
@@ -55,7 +61,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-circle"
+    icon: "fa-circle",
+    image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s6",
@@ -66,7 +73,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-fire-burner"
+    icon: "fa-fire-burner",
+    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s7",
@@ -77,7 +85,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-cookie-bite"
+    icon: "fa-cookie-bite",
+    image: "https://images.unsplash.com/photo-1601050690117-94f5f6fa8bd7?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s8",
@@ -88,7 +97,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: false,
     color: "herb",
-    icon: "fa-fish"
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s9",
@@ -99,7 +109,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-leaf"
+    icon: "fa-leaf",
+    image: "https://images.unsplash.com/photo-1599020792689-9bcd5d8df7b8?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "s10",
@@ -110,7 +121,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: true,
     color: "plum",
-    icon: "fa-seedling"
+    icon: "fa-seedling",
+    image: "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Mains ----------
@@ -123,7 +135,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-fire-burner"
+    icon: "fa-fire-burner",
+    image: "https://images.unsplash.com/photo-1545247181-516773cae754?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m2",
@@ -134,7 +147,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: false,
     color: "",
-    icon: "fa-bowl-food"
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m3",
@@ -145,7 +159,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1546833999-b9f581a1996d?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m4",
@@ -156,7 +171,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-leaf"
+    icon: "fa-leaf",
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m5",
@@ -167,7 +183,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-fire-burner"
+    icon: "fa-fire-burner",
+    image: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m6",
@@ -178,7 +195,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m7",
@@ -189,7 +207,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-bowl-food"
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m8",
@@ -200,7 +219,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: true,
     color: "gold",
-    icon: "fa-cheese"
+    icon: "fa-cheese",
+    image: "https://images.unsplash.com/photo-1631452180519-c014fe946bc7?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m9",
@@ -211,7 +231,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: false,
     color: "herb",
-    icon: "fa-fish"
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1580959375944-abd7e991f971?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "m10",
@@ -222,7 +243,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-seedling"
+    icon: "fa-seedling",
+    image: "https://images.unsplash.com/photo-1606491956689-2ea866880c84?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Biryani ----------
@@ -235,7 +257,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "gold",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bi2",
@@ -246,7 +269,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1642821373181-696ec4ef5e56?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bi3",
@@ -257,7 +281,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1589302168068-964664d93dc0?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bi4",
@@ -268,7 +293,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "gold",
-    icon: "fa-egg"
+    icon: "fa-egg",
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- BBQ ----------
@@ -281,7 +307,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "",
-    icon: "fa-fire"
+    icon: "fa-fire",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bq2",
@@ -292,7 +319,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-fire"
+    icon: "fa-fire",
+    image: "https://images.unsplash.com/photo-1603360946369-dc9bb6258143?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bq3",
@@ -303,7 +331,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: false,
     color: "herb",
-    icon: "fa-fish"
+    icon: "fa-fish",
+    image: "https://images.unsplash.com/photo-1565680018434-b583d3d3a6a7?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "bq4",
@@ -314,7 +343,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: true,
     color: "gold",
-    icon: "fa-cheese"
+    icon: "fa-cheese",
+    image: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Breads ----------
@@ -327,7 +357,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-bread-slice"
+    icon: "fa-bread-slice",
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "b2",
@@ -338,7 +369,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "",
-    icon: "fa-circle"
+    icon: "fa-circle",
+    image: "https://images.unsplash.com/photo-1626082927389-6cd097cdc6ec?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "b3",
@@ -349,7 +381,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-bread-slice"
+    icon: "fa-bread-slice",
+    image: "https://images.unsplash.com/photo-1574653853027-5d1c64d1f2f5?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "b4",
@@ -360,7 +393,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: false,
     color: "plum",
-    icon: "fa-bread-slice"
+    icon: "fa-bread-slice",
+    image: "https://images.unsplash.com/photo-1619535860434-ba1d8fa12536?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "b5",
@@ -371,7 +405,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-bread-slice"
+    icon: "fa-bread-slice",
+    image: "https://images.unsplash.com/photo-1574653853027-5d1c64d1f2f5?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Rice ----------
@@ -384,7 +419,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "r2",
@@ -395,7 +431,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1596797038530-2c107229654b?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "r3",
@@ -406,7 +443,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Drinks ----------
@@ -419,7 +457,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-martini-glass-citrus"
+    icon: "fa-martini-glass-citrus",
+    image: "https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "dr2",
@@ -430,7 +469,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-glass-water"
+    icon: "fa-glass-water",
+    image: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "dr3",
@@ -441,7 +481,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "plum",
-    icon: "fa-mug-hot"
+    icon: "fa-mug-hot",
+    image: "https://images.unsplash.com/photo-1597318181409-cf64d0b5d8a2?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "dr4",
@@ -452,7 +493,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-lemon"
+    icon: "fa-lemon",
+    image: "https://images.unsplash.com/photo-1523677011781-c91d1bbe2f9e?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "dr5",
@@ -463,7 +505,8 @@ window.MENU_ITEMS = [
     spicy: true,
     veg: true,
     color: "gold",
-    icon: "fa-glass-water"
+    icon: "fa-glass-water",
+    image: "https://images.unsplash.com/photo-1527661591475-527312dd65f5?auto=format&fit=crop&w=800&q=80"
   },
 
   // ---------- Desserts ----------
@@ -476,7 +519,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-mug-hot"
+    icon: "fa-mug-hot",
+    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "d2",
@@ -487,7 +531,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "plum",
-    icon: "fa-cake-candles"
+    icon: "fa-cake-candles",
+    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "d3",
@@ -498,7 +543,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "",
-    icon: "fa-glass-water"
+    icon: "fa-glass-water",
+    image: "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "d4",
@@ -509,7 +555,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "gold",
-    icon: "fa-bowl-food"
+    icon: "fa-bowl-food",
+    image: "https://images.unsplash.com/photo-1571115177098-24ec42ed204d?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "d5",
@@ -520,7 +567,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "herb",
-    icon: "fa-ice-cream"
+    icon: "fa-ice-cream",
+    image: "https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "d6",
@@ -531,7 +579,8 @@ window.MENU_ITEMS = [
     spicy: false,
     veg: true,
     color: "plum",
-    icon: "fa-cake-candles"
+    icon: "fa-cake-candles",
+    image: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=800&q=80"
   }
 ];
 
@@ -548,7 +597,8 @@ window.DEALS = [
     price: 4990,
     badge: "Best Value",
     color: "plum",
-    icon: "fa-users"
+    icon: "fa-users",
+    image: "https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "deal2",
@@ -560,7 +610,8 @@ window.DEALS = [
     price: 1890,
     badge: "Popular",
     color: "gold",
-    icon: "fa-heart"
+    icon: "fa-heart",
+    image: "https://images.unsplash.com/photo-1603894584373-5ac82b2ae398?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "deal3",
@@ -572,7 +623,8 @@ window.DEALS = [
     price: 1490,
     badge: "Lunch Special",
     color: "herb",
-    icon: "fa-bowl-rice"
+    icon: "fa-bowl-rice",
+    image: "https://images.unsplash.com/photo-1563379091339-03b21ab4a4f8?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "deal4",
@@ -584,7 +636,8 @@ window.DEALS = [
     price: 2990,
     badge: "Chef's Pick",
     color: "",
-    icon: "fa-fire"
+    icon: "fa-fire",
+    image: "https://images.unsplash.com/photo-1599487488170-d11ec9c172f0?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "deal5",
@@ -596,7 +649,8 @@ window.DEALS = [
     price: 2690,
     badge: "Veg Favourite",
     color: "herb",
-    icon: "fa-leaf"
+    icon: "fa-leaf",
+    image: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=800&q=80"
   },
   {
     id: "deal6",
@@ -608,6 +662,7 @@ window.DEALS = [
     price: 1090,
     badge: "Sweet Deal",
     color: "plum",
-    icon: "fa-cake-candles"
+    icon: "fa-cake-candles",
+    image: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80"
   }
 ];

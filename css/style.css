@@ -154,6 +154,28 @@ button, input, select { font: inherit; }
 .section-head h2 { font-size: clamp(2rem, 4vw, 2.8rem); margin: 12px 0; }
 .section-head p { color: var(--muted); }
 
+/* ---------- Shared photo block (deals + menu) ---------- */
+/* The image covers the whole block; if it fails, .no-photo keeps the gradient + icon visible. */
+.media-block {
+  position: relative; overflow: hidden; display: grid; place-items: center;
+  color: #fff; font-size: 2.8rem;
+  background: linear-gradient(135deg, var(--saffron), var(--chili));
+}
+.media-block.herb { background: linear-gradient(135deg, #5f9e6e, var(--herb)); }
+.media-block.gold { background: linear-gradient(135deg, #f2b84b, #c9781a); }
+.media-block.plum { background: linear-gradient(135deg, #a4506e, #6d2c46); }
+.media-block img {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.media-block::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(42,26,18,0.35) 100%);
+}
+.media-block .media-fallback { position: relative; z-index: 1; }
+.media-block.no-photo img { display: none; }
+.dish:hover .media-block img, .deal-card:hover .media-block img { transform: scale(1.07); }
+
 /* ---------- Deals ---------- */
 .deals { background: var(--bg); }
 .deals-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 28px; }
@@ -163,15 +185,9 @@ button, input, select { font: inherit; }
   display: flex; flex-direction: column; border: 1px solid #f0e4d4;
 }
 .deal-card:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-.deal-img {
-  height: 130px; display: grid; place-items: center; font-size: 2.8rem; color: #fff;
-  background: linear-gradient(135deg, var(--saffron), var(--chili));
-}
-.deal-img.herb { background: linear-gradient(135deg, #5f9e6e, var(--herb)); }
-.deal-img.gold { background: linear-gradient(135deg, #f2b84b, #c9781a); }
-.deal-img.plum { background: linear-gradient(135deg, #a4506e, #6d2c46); }
+.deal-img { height: 170px; border-radius: 0; }
 .deal-badge {
-  position: absolute; top: 14px; right: 14px; background: #fff; color: var(--chili);
+  position: absolute; top: 14px; right: 14px; z-index: 2; background: #fff; color: var(--chili);
   font-size: 0.72rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase;
   padding: 6px 12px; border-radius: 999px; box-shadow: 0 4px 12px rgba(0,0,0,0.12);
 }
@@ -214,13 +230,7 @@ button, input, select { font: inherit; }
   display: flex; flex-direction: column;
 }
 .dish:hover { transform: translateY(-6px); box-shadow: var(--shadow); }
-.dish-img {
-  height: 170px; display: grid; place-items: center; font-size: 3.2rem; color: #fff;
-  background: linear-gradient(135deg, var(--saffron), var(--chili));
-}
-.dish-img.herb { background: linear-gradient(135deg, #5f9e6e, var(--herb)); }
-.dish-img.gold { background: linear-gradient(135deg, #f2b84b, #c9781a); }
-.dish-img.plum { background: linear-gradient(135deg, #a4506e, #6d2c46); }
+.dish-img { height: 190px; border-radius: 0; font-size: 3.2rem; }
 .dish-body { padding: 22px; display: flex; flex-direction: column; flex: 1; }
 .dish-top { display: flex; justify-content: space-between; align-items: start; gap: 10px; margin-bottom: 8px; }
 .dish h4 { font-size: 1.25rem; }

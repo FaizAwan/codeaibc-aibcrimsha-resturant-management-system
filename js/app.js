@@ -34,6 +34,19 @@
     return window.MENU_ITEMS.find((i) => i.id === id) || null;
   }
 
+  // Shared photo block: real image when available, coloured icon as the fallback.
+  // onerror swaps the broken image out for the icon so the layout never breaks.
+  function mediaHtml(item, cls) {
+    const fallback = `<i class="fa-solid ${item.icon}"></i>`;
+    if (!item.image) return `<div class="${cls} ${item.color || ""}">${fallback}</div>`;
+    return `
+      <div class="${cls} ${item.color || ""}">
+        <img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.name)}" loading="lazy"
+             onerror="this.parentNode.classList.add('no-photo');this.remove();" />
+        <span class="media-fallback">${fallback}</span>
+      </div>`;
+  }
+
   // ---------- Toast ----------
   let toastTimer;
   function toast(msg) {
@@ -64,7 +77,7 @@
         const saving = deal.oldPrice - deal.price;
         return `
         <article class="deal-card" data-aos="fade-up" data-aos-delay="${(idx % 3) * 90}">
-          <div class="deal-img ${deal.color}"><i class="fa-solid ${deal.icon}"></i></div>
+          ${mediaHtml(deal, "deal-img")}
           <span class="deal-badge">${escapeHtml(deal.badge)}</span>
           <div class="deal-body">
             <span class="deal-tagline">${escapeHtml(deal.tagline)}</span>
@@ -97,7 +110,7 @@
       .map(
         (item, idx) => `
         <article class="dish" data-aos="fade-up" data-aos-delay="${(idx % 4) * 80}">
-          <div class="dish-img ${item.color}"><i class="fa-solid ${item.icon}"></i></div>
+          ${mediaHtml(item, "dish-img")}
           <div class="dish-body">
             <div class="dish-top">
               <h4>${escapeHtml(item.name)}</h4>
